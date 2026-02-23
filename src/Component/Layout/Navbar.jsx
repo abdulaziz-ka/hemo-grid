@@ -1,22 +1,30 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  FiHome, 
-  FiUsers, 
-  FiDroplet, 
-  FiInfo, 
+import {
+  FiHome,
+  FiUsers,
+  FiDroplet,
+  FiInfo,
   FiHelpCircle,
   FiMenu,
   FiX,
   FiLogIn,
-  FiUserPlus
+  FiUserPlus,
 } from "react-icons/fi";
 
 const NAVIGATION_LINKS = [
   { name: "Home", href: "/", icon: <FiHome size={18} /> },
   { name: "Find Donors", href: "/DonorPage", icon: <FiUsers size={18} /> },
-  { name: "Request Blood", href: "/RequestBlood", icon: <FiDroplet size={18} /> },
-  { name: "How It Works", href: "/workprocess", icon: <FiHelpCircle size={18} /> },
+  {
+    name: "Request Blood",
+    href: "/RequestBlood",
+    icon: <FiDroplet size={18} />,
+  },
+  {
+    name: "How It Works",
+    href: "/workprocess",
+    icon: <FiHelpCircle size={18} />,
+  },
   { name: "About Us", href: "/about", icon: <FiInfo size={18} /> },
 ];
 
@@ -30,32 +38,32 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Close mobile menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isMenuOpen && !event.target.closest('nav')) {
+      if (isMenuOpen && !event.target.closest("nav")) {
         setIsMenuOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMenuOpen]);
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
-    
+
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isMenuOpen]);
 
@@ -67,34 +75,34 @@ export default function Navbar() {
       className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6"
     >
       <div className="max-w-7xl mx-auto">
-        <motion.nav 
+        <motion.nav
           className={`flex items-center justify-between h-16 lg:h-20 backdrop-blur-md transition-all duration-300 rounded-b-xl ${
-            isScrolled 
-              ? "bg-white/95 shadow-lg border-b border-gray-200" 
+            isScrolled
+              ? "bg-white/95 shadow-lg border-b border-gray-200"
               : "bg-white/90"
           }`}
         >
           {/* Logo */}
-          <motion.a 
-            href="/" 
+          <motion.a
+            href="/"
             className="flex items-center gap-2 ml-4 lg:ml-6"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 10 }}
             aria-label="Hemo-Grid Home"
           >
-            <motion.div 
+            <motion.div
               className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-r from-red-600 to-red-700 flex items-center justify-center shadow-lg relative overflow-hidden"
-              whileHover={{ 
+              whileHover={{
                 rotate: [0, -5, 5, 0],
-                transition: { duration: 0.5 }
+                transition: { duration: 0.5 },
               }}
             >
-              <motion.div 
+              <motion.div
                 className="absolute inset-0 bg-white opacity-0"
                 whileHover={{
                   opacity: 0.2,
-                  transition: { duration: 0.3 }
+                  transition: { duration: 0.3 },
                 }}
               />
               <FiDroplet size={20} className="text-white" />
@@ -103,7 +111,9 @@ export default function Navbar() {
               <span className="text-xl lg:text-2xl font-bold text-gray-900 tracking-tight">
                 Hemo-Grid
               </span>
-              <span className="text-xs text-red-600 -mt-1">Blood Donation Network</span>
+              <span className="text-xs text-red-600 -mt-1">
+                Blood Donation Network
+              </span>
             </div>
           </motion.a>
 
@@ -117,15 +127,15 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
                 className={`relative flex items-center px-4 py-2 text-gray-600 hover:text-red-600 text-sm font-medium transition-colors duration-300 group ${
-                  activeLink === link.name ? "text-red-600" : ""
+                  location.pathname === link.href ? "text-red-600" : ""
                 }`}
                 onClick={() => setActiveLink(link.name)}
                 aria-current={activeLink === link.name ? "page" : undefined}
               >
                 <span className="mr-2 opacity-80">{link.icon}</span>
                 {link.name}
-                {activeLink === link.name && (
-                  <motion.span 
+                {location.pathname === link.href && (
+                  <motion.span
                     className="absolute left-0 bottom-0 w-full h-0.5 bg-red-600"
                     layoutId="activeIndicator"
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -156,9 +166,9 @@ export default function Navbar() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.5 }}
               className="flex items-center px-5 py-2.5 lg:px-6 lg:py-3 bg-gradient-to-r from-red-600 to-red-700 text-white text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all duration-300 relative overflow-hidden"
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
-                boxShadow: "0 10px 25px -5px rgba(239, 68, 68, 0.4)"
+                boxShadow: "0 10px 25px -5px rgba(239, 68, 68, 0.4)",
               }}
               whileTap={{ scale: 0.95 }}
             >
@@ -226,11 +236,13 @@ export default function Navbar() {
                       </div>
                       <div>
                         <div className="font-bold text-gray-900">Hemo-Grid</div>
-                        <div className="text-xs text-red-600">Blood Donation Network</div>
+                        <div className="text-xs text-red-600">
+                          Blood Donation Network
+                        </div>
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex-1 overflow-y-auto py-4 px-4 space-y-2">
                     {NAVIGATION_LINKS.map((link, index) => (
                       <motion.a
@@ -240,20 +252,24 @@ export default function Navbar() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3, delay: index * 0.1 }}
                         className={`flex items-center text-gray-700 hover:text-red-600 py-3 px-4 text-base font-medium transition-colors duration-300 rounded-lg hover:bg-red-50 ${
-                          activeLink === link.name ? "bg-red-50 text-red-600" : ""
+                          activeLink === link.name
+                            ? "bg-red-50 text-red-600"
+                            : ""
                         }`}
                         onClick={() => {
                           setActiveLink(link.name);
                           setIsMenuOpen(false);
                         }}
-                        aria-current={activeLink === link.name ? "page" : undefined}
+                        aria-current={
+                          activeLink === link.name ? "page" : undefined
+                        }
                       >
                         <span className="mr-3 opacity-80">{link.icon}</span>
                         {link.name}
                       </motion.a>
                     ))}
                   </div>
-                  
+
                   <div className="p-4 border-t border-gray-200 space-y-3 bg-gray-50">
                     <motion.a
                       href="/login"
